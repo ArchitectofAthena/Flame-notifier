@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from enum import StrEnum
 import hashlib
 import json
@@ -78,7 +78,7 @@ class RepairReceipt:
 
     def with_digest(self) -> "RepairReceipt":
         digest = hashlib.sha256(self.canonical_json().encode("utf-8")).hexdigest()
-        return RepairReceipt(**self.canonical_payload(), receipt_sha256=digest)
+        return replace(self, receipt_sha256=digest)
 
 
 class Proposer(Protocol[StateT]):
