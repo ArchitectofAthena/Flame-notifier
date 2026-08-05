@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architectofathena.dev/schemas/grok_codex_bridge_review_v0_1.schema.json",
+  "title": "Grok-Codex Bridge Review v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "decision",
+    "reasons",
+    "provider",
+    "source_ref",
+    "source_sha256",
+    "sanitized_source_content",
+    "sanitized_content_sha256",
+    "duplicate",
+    "stale",
+    "authority",
+    "human_review_required",
+    "may_call_provider",
+    "may_mutate_source",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "grok-codex-bridge-review-v0.1"},
+    "packet_id": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["ACCEPT_CONTEXT", "HOLD", "REJECT"]},
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "provider": {"type": ["string", "null"]},
+    "source_ref": {"type": ["string", "null"]},
+    "source_sha256": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      ]
+    },
+    "sanitized_source_content": {"type": "string"},
+    "sanitized_content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "duplicate": {"type": "boolean"},
+    "stale": {"type": "boolean"},
+    "authority": {"const": false},
+    "human_review_required": {"const": true},
+    "may_call_provider": {"const": false},
+    "may_mutate_source": {"const": false},
+    "receipt_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
