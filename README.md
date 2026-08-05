@@ -1,6 +1,8 @@
 # Flame-notifier
 
-Flame-notifier contains bounded continuity and repair primitives. The first implemented slice is the **Ouroboros repair engine v0.1**.
+Flame-notifier contains bounded continuity, repair, and provenance-review primitives.
+
+## Ouroboros repair engine v0.1
 
 ```text
 failure or degraded state
@@ -12,6 +14,19 @@ failure or degraded state
 → REPAIRED | HOLD | EXHAUSTED
 ```
 
+## Grok-Codex provenance bridge v0.1
+
+```text
+source artifact
+→ provider attribution + SHA-256
+→ typed observation / interpretation / proposal packet
+→ bounded review
+→ ACCEPT_CONTEXT | HOLD | REJECT
+→ non-authoritative receipt
+```
+
+The bridge rejects unknown fields, hash mismatch, provenance loss, and authority escalation. Duplicate, stale, and secret-shaped packets enter `HOLD`; recognized secret-shaped material is redacted in the review output.
+
 ## Run the tests
 
 ```bash
@@ -20,6 +35,6 @@ python -m unittest discover -s tests -v
 
 ## Boundary
 
-The engine does not write source files, mutate configuration, call external services, or grant execution authority. Persistent paths declared by a candidate fail closed unless a caller explicitly opts in, and persistent source changes still require human review.
+The package does not write source files, mutate configuration, call providers, send external messages, or grant execution authority. Persistent source changes and every accepted context proposal remain subject to human review.
 
-> Devour the failure pattern, not the provenance. Rise with the receipt intact.
+> Devour the failure pattern, not the provenance. Carry context without carrying authority.
