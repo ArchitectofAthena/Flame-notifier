@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architectofathena.dev/schemas/grok_codex_context_packet_v0_1.schema.json",
+  "title": "Grok-Codex Context Packet v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "provider",
+    "source_ref",
+    "captured_at",
+    "source_content",
+    "source_sha256",
+    "observation",
+    "interpretation",
+    "proposal",
+    "authority",
+    "human_review_required"
+  ],
+  "properties": {
+    "schema_version": {"const": "grok-codex-context-packet-v0.1"},
+    "packet_id": {"type": "string", "minLength": 1},
+    "provider": {"type": "string", "minLength": 1},
+    "source_ref": {"type": "string", "minLength": 1},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "source_content": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "observation": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "interpretation": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "proposal": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "authority": {"const": false},
+    "human_review_required": {"const": true}
+  }
+}
