@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flame-notifier"
+version = "0.1.0"
+description = "Bounded, provenance-preserving repair primitives for Flame-notifier."
+requires-python = ">=3.11"
+authors = [{name = "ArchitectofAthena"}]
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+include = ["flame_notifier*"]
