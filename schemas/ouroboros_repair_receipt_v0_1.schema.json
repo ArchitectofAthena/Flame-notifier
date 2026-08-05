@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architectofathena.dev/schemas/ouroboros_repair_receipt_v0_1.schema.json",
+  "title": "Ouroboros Repair Receipt v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fault",
+    "outcome",
+    "retry_budget",
+    "timeout_budget_seconds",
+    "attempts",
+    "final_state_hash",
+    "authority",
+    "human_review_required",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "ouroboros-repair-receipt-v0.1"},
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fault_id", "fault_class", "summary", "evidence_hash", "repairable"],
+      "properties": {
+        "fault_id": {"type": "string", "minLength": 1},
+        "fault_class": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "evidence_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "repairable": {"type": "boolean"}
+      }
+    },
+    "outcome": {"enum": ["REPAIRED", "HOLD", "EXHAUSTED"]},
+    "retry_budget": {"type": "integer", "minimum": 1},
+    "timeout_budget_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attempt_index", "candidate_id", "status", "detail", "rolled_back"],
+        "properties": {
+          "attempt_index": {"type": "integer", "minimum": 1},
+          "candidate_id": {"type": "string", "minLength": 1},
+          "status": {
+            "enum": [
+              "APPLIED",
+              "INVALID",
+              "APPLY_FAILED",
+              "REJECTED_PERSISTENT_CHANGE",
+              "TIMED_OUT"
+            ]
+          },
+          "detail": {"type": "string"},
+          "rolled_back": {"type": "boolean"}
+        }
+      }
+    },
+    "final_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "authority": {"const": false},
+    "human_review_required": {"const": true},
+    "receipt_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
